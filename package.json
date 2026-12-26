@@ -1,0 +1,51 @@
+{
+  "name": "@wikibonsai/forage-search",
+  "version": "0.1.0",
+  "description": "Query-side search for a WikiBonsai vault: substring/fuzzy/regex search, unlinked-mention matching, and ref snippets over a caudex index.",
+  "license": "MPL-2.0",
+  "author": {
+    "name": "manunamz",
+    "email": "75578970+manunamz@users.noreply.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wikibonsai/forage-search.git"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "source": "./src/index.ts",
+  "main": "./dist/index.cjs.js",
+  "module": "./dist/index.esm.js",
+  "browser": "./dist/index.umd.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "rollup -c && tsc -p tsconfig.build.json",
+    "clean": "del dist",
+    "build:clean": "yarn clean && yarn build",
+    "lint": "e=0; eslint \"src/**/*.ts\" \"test/**/*.ts\" || e=1; before-spec; type-placement; exit $e",
+    "format": "eslint --config eslint.format.mjs \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:fix": "eslint --config eslint.format.mjs --fix \"src/**/*.ts\" \"test/**/*.ts\"",
+    "ci": "e=0; yarn test || e=1; yarn lint || e=1; yarn format || e=1; yarn doc || e=1; exit $e",
+    "test": "yarn clean && yarn build && nyc mocha",
+    "doc": "doc"
+  },
+  "packageManager": "yarn@4.18.1",
+  "resolutions": {
+    "@wikibonsai/twine-utils": "portal:../twine-utils"
+  },
+  "dependencies": {
+    "@wikibonsai/twine-utils": "^0.1.0",
+    "minisearch": "^7.2.0"
+  },
+  "devDependencies": {
+    "@wikibonsai/soil-kit": "portal:../soil-kit/ts"
+  },
+  "keywords": [
+    "wikibonsai",
+    "search",
+    "fuzzy",
+    "unlinked mentions",
+    "markdown"
+  ]
+}
